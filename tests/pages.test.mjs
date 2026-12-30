@@ -28,6 +28,13 @@ test('контакты, проекты и пакеты на месте и оди
   assert.deepEqual(own('ru'), expected('ne_pishu_kod', 'https://hisbible.yet-another.dev/ru/'));
 });
 
+test('всё подчёркнутое — настоящая ссылка', () => {
+  for (const lang of ['en', 'ru']) {
+    const plain = html[lang].replace(/<a\b.*?<\/a>/gs, '');
+    assert.deepEqual(plain.match(/<u\b.*?<\/u>/gs), null, lang);
+  }
+});
+
 test('рисунок на страницах одинаков', () => {
   const art = lang => html[lang].match(/<svg class="art"[\s\S]*?<\/svg>/)?.[0];
   assert.ok(art('en').length > 1000);
@@ -118,7 +125,7 @@ test('страницы устроены одинаково, и каждая на
   assert.deepEqual(shape('en'), shape('ru'));
   assert.deepEqual(body('en').match(/[а-яё]+/gi), ['Русский']);
   // Описание приложения или пакета на русской странице не осталось английским.
-  const texts = [...body('ru').matchAll(/<\/b>(?:<\/a>)?(?:<span>)?(.*?)<\/(?:a|span><u)/g)].map(m => m[1]);
+  const texts = [...body('ru').matchAll(/<\/b>(?:<span>)?(.*?)<\/(?:a|span><(?:u|a ))/g)].map(m => m[1]);
   assert.equal(texts.length, 13);
   for (const text of texts) assert.match(text, /[а-яё]/i);
 });
