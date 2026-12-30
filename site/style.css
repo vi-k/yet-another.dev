@@ -1,0 +1,73 @@
+/* Rubik, SIL Open Font License: fonts/OFL.txt */
+@font-face{font-family:Rubik;font-weight:400 700;font-display:swap;src:url(fonts/rubik-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Rubik;font-weight:400 700;font-display:swap;src:url(fonts/rubik-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* Палитры. День стоит в :root: его видит тот, у кого нет JavaScript.
+   s — небо, f, m, n — дальние, средние и ближние горы, t — ёлки,
+   sx, sy — где стоит солнце или луна. */
+:root{color-scheme:only light;
+--s1:#5fa8c9;--s2:#a9cfd6;--s3:#fbdcb4;--sun:#fff6dc;--glow:#fff3d6;--fl:#a7c0c9;--fd:#93b0be;--ml:#7a99a8;--md:#557a8f;--sl:#fff6ea;--sd:#c3d6e2;--nl:#3f7572;--nd:#2c5d60;--tl:#1d4f50;--td:#103038;--trail:#e9cf9f;
+--plum:#12343b;--peach:#f4efe4;--gold:#ffc98a;--ink:#0d2b38;--btn:#fffaf0;--btni:#0d2b38;--on:#0d2b38;--oni:#fffaf0;--band:#ffc98a;--bandi:#12343b;--sx:0px;--sy:-92px}
+:root[data-t=dawn]{
+--s1:#f79a76;--s2:#ffbf80;--s3:#ffe3a6;--sun:#fffbe6;--glow:#fff3c9;--fl:#f7bd8c;--fd:#eda583;--ml:#d9826e;--md:#a9566a;--sl:#fff4e0;--sd:#f5b9a4;--nl:#a84f5c;--nd:#7f3a55;--tl:#63304a;--td:#401d39;--trail:#ffc88a;
+--plum:#3a1f33;--peach:#ffe9d3;--gold:#ffbd6e;--ink:#40182a;--btn:#fff6ea;--btni:#40182a;--on:#40182a;--oni:#fff1e2;--band:#ffb765;--bandi:#40182a;--sx:0px;--sy:0px}
+:root[data-t=dusk]{
+--s1:#4d3a78;--s2:#984873;--mid:44%;--s3:#ff9d6b;--sun:#ffe2a8;--glow:#ffc98f;--fl:#b8607f;--fd:#e08a7c;--ml:#6f3f73;--md:#b5607a;--sl:#d9a0b4;--sd:#ffdcc0;--nl:#4b2c5e;--nd:#7a3d66;--tl:#1f1233;--td:#392050;--trail:#ff9d6b;
+--plum:#27173a;--peach:#fbe6dc;--gold:#ffab7a;--ink:#fff3e6;--btn:#fff3e6;--btni:#3a2350;--on:#ffcf8f;--oni:#3a2350;--band:#ff9d6b;--bandi:#2c1a42;--sx:-770px;--sy:24px}
+:root[data-t=night]{
+--s1:#10173a;--s2:#262c5e;--s3:#57508a;--sun:#f8f1da;--glow:#cfd0f0;--fl:#5a5a8e;--fd:#4b4b7d;--ml:#474d80;--md:#323763;--sl:#d5d9f2;--sd:#8f97c6;--nl:#2a3059;--nd:#1f2548;--tl:#141a40;--td:#0a0e27;--trail:#8a86b8;
+--plum:#10142e;--peach:#ebe8f7;--gold:#ffd08f;--ink:#f5f1ff;--btn:#f5f1ff;--btni:#191f42;--on:#ffd08f;--oni:#191f42;--band:#2b3163;--bandi:#f5f1ff;--sx:-40px;--sy:-84px}
+
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{background:var(--plum);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font:1.0625rem/1.5 Rubik,system-ui,sans-serif;background:var(--plum);color:var(--peach);overflow-x:clip}
+a{color:inherit;text-decoration:none}
+h1,h2,p{margin:0}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.in{width:min(1160px,100% - 2*max(5vw,18px));margin:0 auto}
+.nb{white-space:nowrap}
+
+/* Первый экран: небо, горы, имя и контакты */
+.hero{--art:clamp(400px,35vw,464px);position:relative;overflow:hidden;min-height:clamp(690px,60vw,800px);padding-bottom:calc(var(--art)*.83);color:var(--ink);background:linear-gradient(var(--s1),var(--s2) var(--mid,38%),var(--s3) 72%)}
+.hero .in{position:relative}
+.art{position:absolute;left:50%;bottom:0;height:var(--art);width:auto;max-width:none;aspect-ratio:1200/460;transform:translateX(-50%);overflow:visible}
+.sun{transform:translate(var(--sx),var(--sy))}
+.stars{display:none;fill:#fff}
+:root[data-t=night] .stars{display:block}
+@media(max-width:1000px){.stars .hi{display:none}}
+@media(max-width:600px){:root[data-t=dusk]{--mid:56%}}
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:14px}
+.top a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+.top a:hover{text-decoration:underline;text-underline-offset:4px}
+.top a[aria-current]{font-weight:700}
+h1{font-size:clamp(2.5rem,6.2vw,4.75rem);line-height:1.02;font-weight:700;letter-spacing:-.02em;margin-top:clamp(4px,1vw,14px)}
+.role{font-size:clamp(1.25rem,2.3vw,1.75rem);line-height:1.2;font-weight:500;margin-top:10px}
+.lead{font-size:clamp(1.0625rem,1.6vw,1.25rem);max-width:37em;margin-top:12px;text-wrap:pretty}
+.con{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.con a,.go{display:inline-flex;align-items:center;min-height:46px;padding:0 19px;border-radius:23px;background:var(--btn);color:var(--btni);font-weight:500}
+.con a:first-child{background:var(--on);color:var(--oni)}
+.con a:hover,.go:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* Приложения и пакеты */
+.low{padding-block:clamp(30px,4vw,56px) clamp(44px,5vw,72px)}
+h2{font-size:clamp(1.5625rem,2.7vw,2.125rem);line-height:1.12;font-weight:700;margin-bottom:20px}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 44px;margin-bottom:clamp(40px,5vw,66px)}
+.app{display:flex;gap:18px}
+.app img{width:76px;height:76px;border-radius:18px;flex:none}
+.app b{font-size:1.3125rem;font-weight:500}
+.app span span{display:block;margin-top:2px}
+.app .nb{display:inline}
+.app u{color:var(--gold);text-underline-offset:4px}
+.pks{columns:2 320px;column-gap:44px}
+.pk{display:block;break-inside:avoid;padding-bottom:18px}
+.pk b{display:block;color:var(--gold);font-weight:500;font-size:1.1875rem}
+.pk:hover b,.app:hover b{text-decoration:underline;text-underline-offset:4px}
+
+/* О беге */
+.run{background:var(--band);color:var(--bandi);padding-block:clamp(40px,5vw,72px)}
+.run .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 72px;align-items:center}
+.run h2{font-size:clamp(2.375rem,5vw,4rem);line-height:1;letter-spacing:-.02em;margin:0}
+.run p{text-wrap:balance;font-size:clamp(1.125rem,1.7vw,1.3125rem);margin-bottom:20px}
+.go{background:var(--bandi);color:var(--band)}
+@media(max-width:760px){.run .in{grid-template-columns:minmax(0,1fr)}}
