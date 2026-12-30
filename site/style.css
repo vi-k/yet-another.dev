@@ -53,12 +53,17 @@ h1{font-size:clamp(2.5rem,6.2vw,4.75rem);line-height:1.02;font-weight:700;letter
 .low{padding-block:clamp(30px,4vw,56px) clamp(44px,5vw,72px)}
 h2{font-size:clamp(1.5625rem,2.7vw,2.125rem);line-height:1.12;font-weight:700;margin-bottom:20px}
 .apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 44px;margin-bottom:clamp(40px,5vw,66px)}
-.app{display:flex;gap:18px}
+.app{position:relative;display:flex;gap:18px}
 .app img{width:76px;height:76px;border-radius:18px;flex:none}
 .app b{font-size:1.3125rem;font-weight:500}
 .app span span{display:block;margin-top:2px}
 .app .nb{display:inline}
 .app u{color:var(--gold);text-underline-offset:4px}
+/* Две ссылки в карточке: .to растянута на всю карточку, .also лежит поверх */
+.app .to::after{content:"";position:absolute;inset:0}
+.app .to:focus-visible{outline:none}
+.app .to:focus-visible::after{outline:3px solid currentColor;outline-offset:3px}
+.app .also{position:relative;margin-left:14px}
 .pks{columns:2 320px;column-gap:44px}
 .pk{display:block;break-inside:avoid;padding-bottom:18px}
 .pk b{display:block;color:var(--gold);font-weight:500;font-size:1.1875rem}

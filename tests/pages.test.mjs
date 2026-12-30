@@ -14,18 +14,18 @@ const links = text => tags(text, 'a').flatMap(a => attrs(a, 'href'));
 const outside = url => /^(https?:)?\/\//.test(url);
 
 const packages = ['bubble', 'ansi_escape_codes', 'format', 'solo', 'async_job', 'scopo', 'team_logger', 'navigation_node', 'denary'];
-const expected = channel => [
+const expected = (channel, hisbible) => [
   'https://t.me/quid_quaeritis', `https://t.me/${channel}`, 'https://www.instagram.com/quid_quaeritis',
   'https://github.com/vi-k', 'mailto:nashol.dev@gmail.com',
-  'https://apps.apple.com/app/id6846506227', 'https://github.com/vi-k/saqlume-mirror', 'https://curves.yet-another.dev/',
+  hisbible, 'https://apps.apple.com/app/id6846506227', 'https://github.com/vi-k/saqlume-mirror', 'https://curves.yet-another.dev/',
   ...packages.map(p => `https://pub.dev/packages/${p}`), 'https://pub.dev/publishers/yet-another.dev/packages',
   'https://www.instagram.com/quid_quaeritis',
 ];
 
 test('контакты, проекты и пакеты на месте и одинаковы на обеих страницах', () => {
   const own = lang => links(html[lang]).filter(h => /^(https?|mailto):/.test(h));
-  assert.deepEqual(own('en'), expected('not_writing_code'));
-  assert.deepEqual(own('ru'), expected('ne_pishu_kod'));
+  assert.deepEqual(own('en'), expected('not_writing_code', 'https://hisbible.yet-another.dev/'));
+  assert.deepEqual(own('ru'), expected('ne_pishu_kod', 'https://hisbible.yet-another.dev/ru/'));
 });
 
 test('рисунок на страницах одинаков', () => {
@@ -118,7 +118,7 @@ test('страницы устроены одинаково, и каждая на
   assert.deepEqual(shape('en'), shape('ru'));
   assert.deepEqual(body('en').match(/[а-яё]+/gi), ['Русский']);
   // Описание приложения или пакета на русской странице не осталось английским.
-  const texts = [...body('ru').matchAll(/<\/b>(?:<span>)?(.*?)<\/(?:a|span><u)/g)].map(m => m[1]);
+  const texts = [...body('ru').matchAll(/<\/b>(?:<\/a>)?(?:<span>)?(.*?)<\/(?:a|span><u)/g)].map(m => m[1]);
   assert.equal(texts.length, 13);
   for (const text of texts) assert.match(text, /[а-яё]/i);
 });
