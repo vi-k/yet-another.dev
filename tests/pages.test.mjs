@@ -14,18 +14,18 @@ const links = text => tags(text, 'a').flatMap(a => attrs(a, 'href'));
 const outside = url => /^(https?:)?\/\//.test(url);
 
 const packages = ['bubble', 'ansi_escape_codes', 'format', 'solo', 'async_job', 'scopo', 'team_logger', 'navigation_node', 'denary'];
-const expected = (channel, hisbible) => [
+const expected = (channel, hisbible, saqlume) => [
   'https://t.me/quid_quaeritis', `https://t.me/${channel}`, 'https://www.instagram.com/quid_quaeritis',
   'https://github.com/vi-k', 'mailto:nashol.dev@gmail.com',
-  hisbible, 'https://apps.apple.com/app/id6846506227', 'https://github.com/vi-k/saqlume-mirror', 'https://curves.yet-another.dev/',
+  hisbible, 'https://apps.apple.com/app/id6846506227', saqlume, 'https://github.com/vi-k/saqlume-mirror', 'https://curves.yet-another.dev/',
   ...packages.map(p => `https://pub.dev/packages/${p}`), 'https://pub.dev/publishers/yet-another.dev/packages',
   'https://www.instagram.com/quid_quaeritis',
 ];
 
 test('контакты, проекты и пакеты на месте и одинаковы на обеих страницах', () => {
   const own = lang => links(html[lang]).filter(h => /^(https?|mailto):/.test(h));
-  assert.deepEqual(own('en'), expected('not_writing_code', 'https://hisbible.yet-another.dev/'));
-  assert.deepEqual(own('ru'), expected('ne_pishu_kod', 'https://hisbible.yet-another.dev/ru/'));
+  assert.deepEqual(own('en'), expected('not_writing_code', 'https://hisbible.yet-another.dev/', 'https://saqlume.yet-another.dev/'));
+  assert.deepEqual(own('ru'), expected('ne_pishu_kod', 'https://hisbible.yet-another.dev/ru/', 'https://saqlume.yet-another.dev/ru/'));
 });
 
 test('всё подчёркнутое — настоящая ссылка', () => {
